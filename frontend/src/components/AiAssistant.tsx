@@ -82,7 +82,7 @@ export default function AiAssistant() {
                 <p className="text-sm text-muted">
                   {enabled
                     ? "Hi! Ask me to find products, compare options, or make recommendations."
-                    : "The AI assistant isn't configured yet. Add an ANTHROPIC_API_KEY to enable it — the UI is fully wired up."}
+                    : "Hi! I'm Aura ✨ — your AI shopping assistant. I help you discover products, compare options, and decide what to buy. Live chat is coming soon!"}
                 </p>
                 {enabled &&
                   SUGGESTIONS.map((s) => (
@@ -161,7 +161,7 @@ export default function AiAssistant() {
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder={enabled ? "Ask anything…" : "Add an API key to chat"}
+                placeholder={enabled ? "Ask anything…" : "Coming soon…"}
                 disabled={!enabled || loading}
                 className="input flex-1 disabled:opacity-50"
               />

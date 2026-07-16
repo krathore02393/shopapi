@@ -42,8 +42,7 @@ export default function AiDescriptionWriter() {
 
       {!enabled ? (
         <p className="mt-4 rounded-xl border border-dashed border-line bg-surface-2 p-3 text-sm text-muted">
-          Add an <code className="text-brand-300">ANTHROPIC_API_KEY</code> to
-          enable — the UI is fully wired up.
+          ✨ AI-powered description writing is coming soon.
         </p>
       ) : (
         <div className="mt-4 space-y-3">
