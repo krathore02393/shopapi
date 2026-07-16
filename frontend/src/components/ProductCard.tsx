@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Product } from "../types";
 import Stars from "./Stars";
+import ProductImage from "./ProductImage";
 import { useWishlist } from "../context/WishlistContext";
 import { useToast } from "./Toast";
 
@@ -35,18 +36,11 @@ export default function ProductCard({
         to={`/products/${product.slug}`}
         className="relative block aspect-square overflow-hidden bg-surface-2"
       >
-        {product.image_url ? (
-          <img
-            src={product.image_url}
-            alt={product.name}
-            loading="lazy"
-            className="h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
-          />
-        ) : (
-          <div className="grid h-full w-full place-items-center text-4xl text-line">
-            🛒
-          </div>
-        )}
+        <ProductImage
+          src={product.image_url}
+          alt={product.name}
+          className="opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+        />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface to-transparent" />
         {!product.in_stock && (
           <span className="absolute left-3 top-3 rounded-full bg-rose-500/90 px-2 py-1 text-xs font-semibold text-white backdrop-blur">

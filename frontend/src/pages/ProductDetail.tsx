@@ -7,6 +7,7 @@ import { useCart } from "../context/CartContext";
 import { useToast } from "../components/Toast";
 import Stars from "../components/Stars";
 import ReviewsSection from "../components/ReviewsSection";
+import ProductImage from "../components/ProductImage";
 
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -65,19 +66,13 @@ export default function ProductDetail() {
       </Link>
 
       <div className="mt-4 grid gap-10 md:grid-cols-2">
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-surface-2">
+        <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-surface-2">
           <div className="pointer-events-none absolute -inset-x-10 -top-20 h-40 bg-brand-600/20 blur-3xl" />
-          {product.image_url ? (
-            <img
-              src={product.image_url}
-              alt={product.name}
-              className="relative aspect-square w-full object-cover"
-            />
-          ) : (
-            <div className="grid aspect-square place-items-center text-6xl text-line">
-              🛒
-            </div>
-          )}
+          <ProductImage
+            src={product.image_url}
+            alt={product.name}
+            className="relative"
+          />
         </div>
 
         <div className="flex flex-col">

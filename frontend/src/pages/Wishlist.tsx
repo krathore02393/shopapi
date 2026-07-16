@@ -3,6 +3,7 @@ import { useWishlist } from "../context/WishlistContext";
 import { useCart } from "../context/CartContext";
 import { useToast } from "../components/Toast";
 import Stars from "../components/Stars";
+import ProductImage from "../components/ProductImage";
 
 export default function Wishlist() {
   const { items, toggle } = useWishlist();
@@ -41,10 +42,10 @@ export default function Wishlist() {
               to={`/products/${product.slug}`}
               className="relative block aspect-square overflow-hidden bg-surface-2"
             >
-              <img
+              <ProductImage
                 src={product.image_url}
                 alt={product.name}
-                className="h-full w-full object-cover opacity-90 transition group-hover:scale-105"
+                className="opacity-90 transition group-hover:scale-105"
               />
             </Link>
             <div className="flex flex-1 flex-col p-4">

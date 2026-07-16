@@ -61,7 +61,7 @@ def run():
         ("The Pragmatic Programmer", "Books", "39.99", 50,
          "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600"),
         ("Stainless Steel Cookware Set", "Home & Kitchen", "129.00", 20,
-         "https://images.unsplash.com/photo-1584990347449-a2d4c2c9a3f4?w=600"),
+         "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600"),
         ("Ceramic Coffee Mug (Set of 4)", "Home & Kitchen", "24.99", 100,
          "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600"),
         ("Yoga Mat (Eco-Friendly)", "Sports", "29.99", 75,

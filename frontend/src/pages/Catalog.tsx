@@ -77,25 +77,31 @@ export default function Catalog() {
 
   const skeletons = useMemo(() => Array.from({ length: 8 }), []);
 
-  // Decorative floating cards for the hero (uses real seeded imagery).
-  const heroCards = [
+  // Bento tiles for the hero (real seeded imagery, neatly arranged).
+  const bento = [
     {
-      img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
-      name: "Noise-Cancelling",
+      img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
+      name: "Noise-Cancelling Headphones",
       price: "$199",
-      cls: "left-0 top-6 animate-float-slow",
+      tag: "Bestseller",
+      span: "row-span-2",
+      float: "animate-float-slow",
     },
     {
-      img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400",
+      img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
       name: "Smart Watch",
       price: "$159",
-      cls: "right-4 top-0 animate-float",
+      tag: "New",
+      span: "",
+      float: "animate-float",
     },
     {
-      img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",
+      img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
       name: "Running Shoes",
       price: "$79",
-      cls: "right-16 bottom-2 animate-float-slower",
+      tag: "",
+      span: "",
+      float: "animate-float-slower",
     },
   ];
 
@@ -103,14 +109,25 @@ export default function Catalog() {
     <div className="animate-fade-in">
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line">
-        {/* Aurora background */}
+        {/* Layered background: dot grid + drifting aurora */}
         <div className="pointer-events-none absolute inset-0">
-          <div className="animate-drift-a absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-brand-600/30 blur-[110px]" />
-          <div className="animate-drift-b absolute top-10 right-1/4 h-72 w-80 rounded-full bg-accent/15 blur-[120px]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(124,58,237,0.15),transparent_60%)]" />
+          <div
+            className="absolute inset-0 opacity-[0.14]"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px)",
+              backgroundSize: "30px 30px",
+              maskImage:
+                "radial-gradient(ellipse 75% 55% at 50% 0%, black, transparent)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 75% 55% at 50% 0%, black, transparent)",
+            }}
+          />
+          <div className="animate-drift-a absolute -top-20 left-[18%] h-72 w-72 rounded-full bg-brand-600/30 blur-[120px]" />
+          <div className="animate-drift-b absolute top-4 right-[12%] h-80 w-80 rounded-full bg-accent/12 blur-[130px]" />
         </div>
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:py-24 lg:grid-cols-2">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr]">
           {/* Left: copy */}
           <div>
             <span
@@ -132,27 +149,40 @@ export default function Catalog() {
               <span className="neon-animated">performs.</span>
             </h1>
             <p
-              className="fade-up mt-5 max-w-md text-lg text-muted"
+              className="fade-up mt-5 max-w-md text-lg leading-relaxed text-muted"
               style={{ animationDelay: "160ms" }}
             >
               Premium tech, curated for you. Secure checkout, fast delivery, and
               an AI assistant that actually helps you choose.
             </p>
             <div
-              className="fade-up mt-8 flex flex-wrap items-center gap-4"
+              className="fade-up mt-8 flex flex-wrap items-center gap-5"
               style={{ animationDelay: "240ms" }}
             >
               <a href="#catalog" className="btn-primary">
                 Shop the collection →
               </a>
-              <div className="flex items-center gap-2 text-sm text-muted">
-                <span className="text-amber-400">★★★★★</span>
-                <span>Loved by shoppers</span>
+              <div className="flex items-center gap-2.5">
+                <div className="flex -space-x-2">
+                  {["A", "K", "R", "M"].map((l, i) => (
+                    <span
+                      key={l}
+                      className="grid h-7 w-7 place-items-center rounded-full border-2 border-bg bg-gradient-to-br from-brand-500 to-brand-700 text-[11px] font-bold text-white"
+                      style={{ zIndex: 10 - i }}
+                    >
+                      {l}
+                    </span>
+                  ))}
+                </div>
+                <div className="text-sm">
+                  <span className="text-amber-400">★★★★★</span>
+                  <div className="text-xs text-muted">2,400+ happy shoppers</div>
+                </div>
               </div>
             </div>
             {/* Trust stats */}
             <div
-              className="fade-up mt-10 flex gap-8"
+              className="fade-up mt-10 flex gap-10"
               style={{ animationDelay: "320ms" }}
             >
               {[
@@ -170,27 +200,68 @@ export default function Catalog() {
             </div>
           </div>
 
-          {/* Right: floating product cards */}
-          <div className="relative hidden h-80 lg:block">
-            <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600/20 blur-[80px]" />
-            {heroCards.map((c) => (
-              <div
-                key={c.name}
-                className={`absolute w-44 overflow-hidden rounded-2xl border border-line bg-surface/80 shadow-2xl backdrop-blur ${c.cls}`}
-              >
+          {/* Right: featured product with floating info chips */}
+          <div className="relative hidden lg:block">
+            <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600/25 blur-[90px]" />
+
+            <div className="relative mx-auto w-[20rem]">
+              {/* Main product */}
+              <div className="animate-float-slow overflow-hidden rounded-[2rem] border border-line bg-surface shadow-2xl">
                 <img
-                  src={c.img}
-                  alt={c.name}
-                  className="h-28 w-full object-cover"
+                  src={bento[0].img}
+                  alt={bento[0].name}
+                  className="aspect-[4/5] w-full object-cover"
                 />
-                <div className="p-3">
-                  <div className="truncate text-sm font-medium text-ink">
-                    {c.name}
+                <div className="flex items-center justify-between p-4">
+                  <div>
+                    <div className="text-sm font-semibold text-ink">
+                      {bento[0].name}
+                    </div>
+                    <div className="text-xs text-muted">Premium audio</div>
                   </div>
-                  <div className="text-sm font-bold neon">{c.price}</div>
+                  <div className="text-lg font-extrabold neon">
+                    {bento[0].price}
+                  </div>
                 </div>
               </div>
-            ))}
+
+              {/* Floating rating chip */}
+              <div
+                className="animate-float absolute -left-8 top-12 rounded-2xl border border-line bg-surface/90 px-4 py-3 shadow-xl backdrop-blur"
+                style={{ animationDelay: "300ms" }}
+              >
+                <div className="text-xs text-muted">Rating</div>
+                <div className="flex items-center gap-1 font-bold text-ink">
+                  4.9 <span className="text-amber-400">★</span>
+                </div>
+              </div>
+
+              {/* Floating "in stock" pill */}
+              <div
+                className="animate-float-slower absolute -right-6 top-1/3 flex items-center gap-2 rounded-full border border-line bg-surface/90 px-4 py-2.5 shadow-xl backdrop-blur"
+                style={{ animationDelay: "420ms" }}
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                <span className="text-sm font-medium text-ink">In stock</span>
+              </div>
+
+              {/* Floating free-shipping chip */}
+              <div
+                className="animate-float absolute -bottom-5 left-6 flex items-center gap-2 rounded-2xl border border-line bg-surface/90 px-4 py-3 shadow-xl backdrop-blur"
+                style={{ animationDelay: "540ms" }}
+              >
+                <span className="text-lg">🚚</span>
+                <div>
+                  <div className="text-xs text-muted">Delivery</div>
+                  <div className="text-sm font-semibold text-ink">
+                    Free & fast
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

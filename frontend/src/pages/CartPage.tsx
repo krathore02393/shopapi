@@ -4,6 +4,7 @@ import { useCart } from "../context/CartContext";
 import { PaymentAPI } from "../api/endpoints";
 import { useToast } from "../components/Toast";
 import { openRazorpayCheckout } from "../lib/razorpay";
+import ProductImage from "../components/ProductImage";
 
 export default function CartPage() {
   const { cart, updateQty, remove } = useCart();
@@ -66,11 +67,12 @@ export default function CartPage() {
               key={item.id}
               className="card flex items-center gap-4 p-4"
             >
-              <img
-                src={item.product.image_url}
-                alt={item.product.name}
-                className="h-20 w-20 rounded-xl border border-line object-cover"
-              />
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-line">
+                <ProductImage
+                  src={item.product.image_url}
+                  alt={item.product.name}
+                />
+              </div>
               <div className="min-w-0 flex-1">
                 <Link
                   to={`/products/${item.product.slug}`}
