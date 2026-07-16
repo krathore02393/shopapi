@@ -42,12 +42,10 @@ services:
     buildCommand: cd frontend && npm ci && npm run build
     staticPublishPath: ./frontend/dist
     envVars:
-      # Backend host is auto-injected from the API service above.
-      - key: VITE_API_HOST
-        fromService:
-          type: web
-          name: aura-backend
-          property: host
+      # Point the built app at the deployed API. (fromService env vars don't
+      # reach a static-site build, so this is set explicitly.)
+      - key: VITE_API_URL
+        value: https://aura-backend-81j0.onrender.com/api
     routes:
       - type: rewrite
         source: /*
