@@ -70,7 +70,7 @@ export default function AiAssistant() {
             <span className="text-lg">✨</span>
             <div>
               <div className="text-sm font-semibold text-ink">
-                Shopping Assistant
+                Aura Assistant
               </div>
               <div className="text-xs text-muted">Powered by Claude</div>
             </div>

@@ -35,7 +35,7 @@ export default function Login() {
       <div className="pointer-events-none absolute -top-10 left-1/2 h-56 w-80 -translate-x-1/2 rounded-full bg-brand-600/20 blur-[100px]" />
       <div className="card relative p-8">
         <h1 className="text-2xl font-bold text-ink">Sign in</h1>
-        <p className="mt-1 text-sm text-muted">Welcome back to ShopAPI.</p>
+        <p className="mt-1 text-sm text-muted">Welcome back to Aura.</p>
 
         <form
           onSubmit={(e) => {

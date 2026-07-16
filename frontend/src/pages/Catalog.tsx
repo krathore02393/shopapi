@@ -77,31 +77,120 @@ export default function Catalog() {
 
   const skeletons = useMemo(() => Array.from({ length: 8 }), []);
 
+  // Decorative floating cards for the hero (uses real seeded imagery).
+  const heroCards = [
+    {
+      img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
+      name: "Noise-Cancelling",
+      price: "$199",
+      cls: "left-0 top-6 animate-float-slow",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400",
+      name: "Smart Watch",
+      price: "$159",
+      cls: "right-4 top-0 animate-float",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",
+      name: "Running Shoes",
+      price: "$79",
+      cls: "right-16 bottom-2 animate-float-slower",
+    },
+  ];
+
   return (
     <div className="animate-fade-in">
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line">
-        <div className="pointer-events-none absolute -top-32 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-brand-600/25 blur-[120px]" />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-28">
-          <span className="chip inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" /> New season · Live now
-          </span>
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-            Gear that actually
-            <br />
-            <span className="neon">performs.</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-muted">
-            A curated catalog powered by a production-grade Django REST API —
-            secure auth, atomic checkout, and Stripe payments.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#catalog" className="btn-primary">
-              Shop the collection →
-            </a>
-            <span className="text-sm text-muted">
-              {products.length ? `${products.length}+ products` : ""}
+        {/* Aurora background */}
+        <div className="pointer-events-none absolute inset-0">
+          <div className="animate-drift-a absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-brand-600/30 blur-[110px]" />
+          <div className="animate-drift-b absolute top-10 right-1/4 h-72 w-80 rounded-full bg-accent/15 blur-[120px]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(124,58,237,0.15),transparent_60%)]" />
+        </div>
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:py-24 lg:grid-cols-2">
+          {/* Left: copy */}
+          <div>
+            <span
+              className="chip fade-up inline-flex items-center gap-2"
+              style={{ animationDelay: "0ms" }}
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              New season · Live now
             </span>
+            <h1
+              className="fade-up mt-5 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl"
+              style={{ animationDelay: "80ms" }}
+            >
+              Gear that actually
+              <br />
+              <span className="neon-animated">performs.</span>
+            </h1>
+            <p
+              className="fade-up mt-5 max-w-md text-lg text-muted"
+              style={{ animationDelay: "160ms" }}
+            >
+              Premium tech, curated for you. Secure checkout, fast delivery, and
+              an AI assistant that actually helps you choose.
+            </p>
+            <div
+              className="fade-up mt-8 flex flex-wrap items-center gap-4"
+              style={{ animationDelay: "240ms" }}
+            >
+              <a href="#catalog" className="btn-primary">
+                Shop the collection →
+              </a>
+              <div className="flex items-center gap-2 text-sm text-muted">
+                <span className="text-amber-400">★★★★★</span>
+                <span>Loved by shoppers</span>
+              </div>
+            </div>
+            {/* Trust stats */}
+            <div
+              className="fade-up mt-10 flex gap-8"
+              style={{ animationDelay: "320ms" }}
+            >
+              {[
+                ["Free", "Shipping"],
+                ["Secure", "Checkout"],
+                ["AI", "Assistant"],
+              ].map(([a, b]) => (
+                <div key={b}>
+                  <div className="text-lg font-bold neon">{a}</div>
+                  <div className="text-xs uppercase tracking-wide text-muted">
+                    {b}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: floating product cards */}
+          <div className="relative hidden h-80 lg:block">
+            <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600/20 blur-[80px]" />
+            {heroCards.map((c) => (
+              <div
+                key={c.name}
+                className={`absolute w-44 overflow-hidden rounded-2xl border border-line bg-surface/80 shadow-2xl backdrop-blur ${c.cls}`}
+              >
+                <img
+                  src={c.img}
+                  alt={c.name}
+                  className="h-28 w-full object-cover"
+                />
+                <div className="p-3">
+                  <div className="truncate text-sm font-medium text-ink">
+                    {c.name}
+                  </div>
+                  <div className="text-sm font-bold neon">{c.price}</div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -148,13 +237,18 @@ export default function Catalog() {
                   className="h-72 animate-pulse rounded-2xl border border-line bg-surface"
                 />
               ))
-            : products.map((p) => (
-                <ProductCard
+            : products.map((p, i) => (
+                <div
                   key={p.id}
-                  product={p}
-                  canBuy={!!canBuy}
-                  onAdd={handleAdd}
-                />
+                  className="fade-up"
+                  style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
+                >
+                  <ProductCard
+                    product={p}
+                    canBuy={!!canBuy}
+                    onAdd={handleAdd}
+                  />
+                </div>
               ))}
         </div>
 

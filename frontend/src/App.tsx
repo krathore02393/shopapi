@@ -89,8 +89,8 @@ export default function App() {
                 </Routes>
               </main>
               <footer className="border-t border-line py-8 text-center text-sm text-muted">
-                Shop<span className="neon font-semibold">API</span> — Django REST
-                + React · Built as a portfolio project
+                <span className="neon-animated font-semibold">Aura</span> —
+                Django REST + React · Built as a portfolio project
               </footer>
               <AiAssistant />
             </div>

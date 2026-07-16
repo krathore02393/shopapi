@@ -51,7 +51,7 @@ export async function openRazorpayCheckout(
       order_id: session.order_id,
       amount: session.amount_paise,
       currency: session.currency,
-      name: "ShopAPI",
+      name: "Aura",
       description: "Order payment",
       prefill: {
         name: session.customer_name,

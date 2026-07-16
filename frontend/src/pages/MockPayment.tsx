@@ -44,7 +44,7 @@ export default function MockPayment() {
 
         <div className="card overflow-hidden p-0">
           <div className="bg-gradient-to-br from-brand-600 to-brand-700 px-6 py-6 text-white">
-            <div className="text-sm opacity-80">Pay ShopAPI</div>
+            <div className="text-sm opacity-80">Pay Aura</div>
             <div className="mt-1 text-3xl font-bold">${cart?.total ?? "—"}</div>
           </div>
 

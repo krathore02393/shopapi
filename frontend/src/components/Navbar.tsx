@@ -11,12 +11,10 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/70 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
         <Link to="/" className="group flex items-center gap-2.5 text-lg font-bold">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_0_20px_-4px_rgba(139,92,246,0.8)] transition group-hover:scale-105">
-            🛍
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-lg font-black text-white shadow-[0_0_20px_-4px_rgba(139,92,246,0.8)] transition group-hover:scale-105 group-hover:rotate-6">
+            A
           </span>
-          <span className="tracking-tight">
-            Shop<span className="neon">API</span>
-          </span>
+          <span className="text-xl tracking-tight neon-animated">Aura</span>
         </Link>
 
         <nav className="flex items-center gap-1 sm:gap-2">
