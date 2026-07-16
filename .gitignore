@@ -1,0 +1,38 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+backend/venv/
+backend/staticfiles/
+backend/.env
+.env
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/tsconfig.tsbuildinfo
+npm_install.log
+vite.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs / misc
+*.log
+pip_install.log
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Personal / non-project files (resume, cover letter, job descriptions)
+*.pdf
+resume-template/
+Komal_Rathore_*
+*_JD.pdf
+*Job_Descriptions*

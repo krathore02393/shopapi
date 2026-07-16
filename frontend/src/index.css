@@ -1,0 +1,120 @@
+/* Inter — crisp, modern, the type behind Vercel/Linear-style UIs */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces */
+  --color-ink: #f4f4f5; /* primary text */
+  --color-muted: #8b8b96; /* secondary text */
+  --color-bg: #07070b; /* page background */
+  --color-surface: #101018; /* cards */
+  --color-surface-2: #16161f; /* raised */
+  --color-line: #23232e; /* borders */
+
+  /* Brand — violet with a neon lean */
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-accent: #22d3ee; /* cyan pop for highlights */
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-ink antialiased;
+  font-feature-settings: "cv11", "ss01";
+  /* Ambient violet glow bleeding down from the top of the page */
+  background-image:
+    radial-gradient(60rem 40rem at 50% -10rem, rgba(124, 58, 237, 0.18), transparent 70%),
+    radial-gradient(40rem 30rem at 90% 0, rgba(34, 211, 238, 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ---- Reusable components ---------------------------------------------- */
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface/80 backdrop-blur-sm;
+  }
+
+  .btn-primary {
+    @apply rounded-xl bg-brand-600 px-5 py-2.5 font-semibold text-white transition
+      hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-50;
+    box-shadow:
+      0 0 0 1px rgba(139, 92, 246, 0.4),
+      0 8px 30px -8px rgba(139, 92, 246, 0.6);
+  }
+  .btn-primary:hover {
+    box-shadow:
+      0 0 0 1px rgba(167, 139, 250, 0.6),
+      0 10px 40px -6px rgba(139, 92, 246, 0.8);
+  }
+
+  .btn-ghost {
+    @apply rounded-xl border border-line px-5 py-2.5 font-medium text-muted
+      transition hover:border-brand-500/50 hover:text-ink;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface-2 px-4 py-2.5 text-sm
+      text-ink outline-none transition placeholder:text-muted
+      focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25;
+  }
+
+  .chip {
+    @apply rounded-full border border-line bg-surface-2 px-2.5 py-0.5 text-xs
+      font-medium text-muted;
+  }
+
+  /* Neon gradient text for prices / headlines */
+  .neon {
+    @apply bg-gradient-to-r from-brand-300 via-brand-400 to-accent bg-clip-text
+      text-transparent;
+  }
+}
+
+/* Fade / rise entrance */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Slow float for hero accents */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Custom scrollbar for the dark theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b12;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a38;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a4d;
+}
