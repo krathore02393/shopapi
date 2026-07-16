@@ -20,5 +20,6 @@ RUN python manage.py collectstatic --noinput || true
 
 EXPOSE 8000
 
-# Run migrations then serve with gunicorn.
-CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3"]
+# Migrate, seed idempotent demo data (get_or_create — safe every deploy),
+# then serve with gunicorn.
+CMD ["sh", "-c", "python manage.py migrate --noinput && python seed.py && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3"]

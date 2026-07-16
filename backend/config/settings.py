@@ -169,6 +169,10 @@ CORS_ALLOWED_ORIGINS = env.list(
     "CORS_ALLOWED_ORIGINS",
     default=["http://localhost:5173", "http://127.0.0.1:5173"],
 )
+# Allow any Render-hosted frontend without hardcoding the exact URL — the
+# deployed frontend's subdomain isn't known until the blueprint provisions it.
+CORS_ALLOWED_ORIGIN_REGEXES = [r"^https://.*\.onrender\.com$"]
+CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
 
 # ---------------------------------------------------------------------------
 # Payments (Stripe)
@@ -197,8 +201,15 @@ else:
     PAYMENT_PROVIDER = "mock"
 PAYMENTS_MOCK_MODE = PAYMENT_PROVIDER == "mock"
 
-# Where Stripe redirects the shopper back to after payment.
-FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
+# Where the frontend lives (used for payment redirects and email links).
+# On Render, FRONTEND_HOST is auto-wired from the frontend service; locally it
+# falls back to the Vite dev server.
+FRONTEND_URL = env("FRONTEND_URL", default="")
+if not FRONTEND_URL:
+    _frontend_host = env("FRONTEND_HOST", default="")
+    FRONTEND_URL = (
+        f"https://{_frontend_host}" if _frontend_host else "http://localhost:5173"
+    )
 
 # ---------------------------------------------------------------------------
 # Email

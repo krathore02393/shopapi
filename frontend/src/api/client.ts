@@ -1,6 +1,11 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/api";
+// Resolve the API base URL. On Render, VITE_API_HOST is auto-wired from the
+// backend service; locally it falls back to the Django dev server.
+const API_HOST = import.meta.env.VITE_API_HOST;
+const BASE_URL =
+  import.meta.env.VITE_API_URL ??
+  (API_HOST ? `https://${API_HOST}/api` : "http://127.0.0.1:8000/api");
 
 export const api = axios.create({ baseURL: BASE_URL });
 

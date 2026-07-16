@@ -1,8 +1,9 @@
 # Render.com Blueprint — deploys the API, a Postgres DB, and the React site.
-# In Render: New → Blueprint → connect this repo. Everything below is provisioned
-# automatically. See README "Deploy" for the 3-step walkthrough.
+# In Render: New → Blueprint → connect this repo → Apply. Everything below is
+# provisioned and wired automatically (URLs link via fromService — no manual
+# env entry needed). See README "Deploy" for the walkthrough.
 databases:
-  - name: shopapi-db
+  - name: aura-db
     plan: free
     databaseName: shop
     user: shop
@@ -10,11 +11,12 @@ databases:
 services:
   # --- Django API ---------------------------------------------------------
   - type: web
-    name: shopapi-backend
+    name: aura-backend
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     plan: free
+    healthCheckPath: /api/products/
     envVars:
       - key: SECRET_KEY
         generateValue: true
@@ -24,20 +26,28 @@ services:
         value: ".onrender.com"
       - key: DATABASE_URL
         fromDatabase:
-          name: shopapi-db
+          name: aura-db
           property: connectionString
-      - key: CORS_ALLOWED_ORIGINS
-        sync: false  # set to your deployed frontend URL after first deploy
+      # Frontend host is auto-injected from the static site below.
+      - key: FRONTEND_HOST
+        fromService:
+          type: web
+          name: aura-frontend
+          property: host
 
   # --- React static site --------------------------------------------------
   - type: web
-    name: shopapi-frontend
+    name: aura-frontend
     runtime: static
     buildCommand: cd frontend && npm ci && npm run build
     staticPublishPath: ./frontend/dist
     envVars:
-      - key: VITE_API_URL
-        sync: false  # set to https://shopapi-backend.onrender.com/api
+      # Backend host is auto-injected from the API service above.
+      - key: VITE_API_HOST
+        fromService:
+          type: web
+          name: aura-backend
+          property: host
     routes:
       - type: rewrite
         source: /*
